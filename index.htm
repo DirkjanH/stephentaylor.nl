@@ -17,13 +17,16 @@ body {
 	width: 95%;
 	margin-left: auto;
 	margin-right: auto;
+	display: flex;
+	align-items: stretch;
 }
 .box {
 	background: white;
-	float: left;
+	box-sizing: border-box;
+	flex: 1 1 0;
 	margin: 0px 1%;
 	padding: 1%;
-	width: 29%;
+	min-width: 0;
 	min-height: 500px;
 }
 .box-set:before, .box-set:after {
@@ -34,17 +37,55 @@ body {
 	clear: both;
 }
 #foto {
+	box-sizing: border-box;
+	flex: 0 0 350px;
 	width: 350px;
 	height: 530px;
 	padding: 0px;
 	margin-top: 0px;
 }
+@media screen and (max-width: 700px) {
+	.box-set {
+		flex-direction: column;
+	}
+	.box {
+		flex: none;
+		width: 100%;
+		margin: 0 0 16px;
+		min-height: 0;
+	}
+	#foto {
+		order: 3;
+		height: auto;
+	}
+	#foto img {
+		max-width: 100%;
+		height: auto;
+	}
+	#engels {
+		order: 1;
+	}
+	#nederlands {
+		order: 2;
+	}
+	html.nederlands-eerst #engels {
+		order: 2;
+	}
+	html.nederlands-eerst #nederlands {
+		order: 1;
+	}
+}
 </style>
+<script type="text/javascript">
+if (navigator.language && /^nl(?:-|$)/i.test(navigator.language)) {
+	document.documentElement.className += " nederlands-eerst";
+}
+</script>
 </head>
 
 <body>
 <div class="box-set">
-  <div class="box" id="engels">
+  <div class="box" id="engels" lang="en">
     <h1><em><img src="Vlag_UK.jpg" width="34" height="24" alt="English">&nbsp;The Lost Chord</em></h1>
     <h2>practical harmony on keyboard instruments</h2>
     <h3>A tutor by Stephen Taylor</h3>
@@ -61,7 +102,7 @@ body {
   </div>
   <div class="box fotolinks" id="foto"><img src="TaylorStephen.jpg" alt="Stephen Taylor" width="350"><br>
     photo Olav Kaspers</div>
-  <div class="box" id="nederlands">
+  <div class="box" id="nederlands" lang="nl">
     <h1><em><img src="Vlag_NL.jpg" width="34" height="24" alt="Nederlands">&nbsp;The Lost Chord</em></h1>
     <h2>harmoniseren op toetsinstrumenten</h2>
     <h3>een handleiding door Stephen Taylor</h3>
