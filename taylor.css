@@ -7,6 +7,11 @@ body {
 	margin: 25px;
 }
 
+img {
+	max-width: 100%;
+	height: auto;
+}
+
 h1, h2, h3 {
 	text-transform: uppercase;
 }
@@ -95,8 +100,8 @@ div#lange_tekst {
     column-rule: 1px outset grey;
 }
 @media screen and (max-width: 700px) {
-@viewport {
-min-width: 320px;
+body {
+	margin: 12px;
 }
 div#delen {
 	float: none;
@@ -111,6 +116,22 @@ div#lange_tekst {
     -webkit-column-count: 1; /* Chrome, Safari, Opera */
     -moz-column-count: 1; /* Firefox */
     column-count: 1;
+}
+table[width="800"] {
+	width: 100%;
+	table-layout: fixed;
+}
+table[width="800"] td:nth-child(1) {
+	width: 30%;
+}
+table[width="800"] td:nth-child(2) {
+	width: 2%;
+}
+table[width="800"] td:nth-child(3) {
+	width: 68%;
+}
+table[width="800"] td {
+	overflow-wrap: anywhere;
 }
 }
 
