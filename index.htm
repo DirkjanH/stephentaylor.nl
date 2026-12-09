@@ -40,8 +40,15 @@ body {
 	box-sizing: border-box;
 	flex: 0 0 350px;
 	width: 350px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	padding: 0px;
 	margin-top: 0px;
+}
+.foto-inhoud {
+	width: 100%;
+	max-width: 350px;
 }
 #foto img {
 	display: block;
@@ -102,8 +109,8 @@ if (navigator.language && /^nl(?:-|$)/i.test(navigator.language)) {
       <li><a href="contact.htm">Contact</a></li>
     </ul>
   </div>
-  <div class="box fotolinks" id="foto"><img src="TaylorStephen.jpg" alt="Stephen Taylor" width="350"><br>
-    photo Olav Kaspers</div>
+  <div class="box fotolinks" id="foto"><div class="foto-inhoud"><img src="TaylorStephen.jpg" alt="Stephen Taylor" width="350"><br>
+    photo Olav Kaspers</div></div>
   <div class="box" id="nederlands" lang="nl">
     <h1><em><img src="Vlag_NL.jpg" width="34" height="24" alt="Nederlands">&nbsp;The Lost Chord</em></h1>
     <h2>harmoniseren op toetsinstrumenten</h2>
